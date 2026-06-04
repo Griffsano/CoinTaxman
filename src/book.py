@@ -804,6 +804,22 @@ class Book:
                                 "currently not supported. Please create an Issue or PR."
                             )
                             raise RuntimeError
+                    elif _type == "earn":
+                        if subtype == "reward":
+                            operation = "StakingInterest"
+                        elif subtype == "allocation" and change >= 0:
+                            operation = "Staking"
+                        elif subtype == "deallocation" and change >= 0:
+                            operation = "StakingEnd"
+                        elif subtype in ["allocation", "deallocation"] and change < 0:
+                            # duplicate entries for staking actions
+                            continue
+                        else:
+                            log.error(
+                                f"{file_path} row {row}: Earn subtype '{subtype}' is "
+                                "currently not supported. Please create an Issue or PR."
+                            )
+                            raise RuntimeError
                     else:
                         log.error(
                             f"{file_path} row {row}: Other order type '{_type}' is "
